@@ -1,0 +1,91 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "get_order",
+      "description": "Получить факты учебного заказа по номеру: статус, оплату, число дней после доставки. Только чтение.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "pattern": "^ORD-[0-9]{4}$",
+            "title": "Order Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ],
+        "title": "OrderArgs",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "get_policy",
+      "description": "Прочитать учебные правила магазина по теме delivery, return или cancellation. Только чтение.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "enum": [
+              "delivery",
+              "return",
+              "cancellation"
+            ],
+            "title": "Topic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "title": "PolicyArgs",
+        "type": "object"
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "check_resolution_options",
+      "description": "Проверить допустимость заявки на возврат/отмену по учебным правилам. Сначала узнай observed_status через get_order. Операция НЕ выполняет отмену или возврат.",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "order_id": {
+            "pattern": "^ORD-[0-9]{4}$",
+            "title": "Order Id",
+            "type": "string"
+          },
+          "request_type": {
+            "enum": [
+              "return",
+              "cancel"
+            ],
+            "title": "Request Type",
+            "type": "string"
+          },
+          "observed_status": {
+            "enum": [
+              "processing",
+              "shipped",
+              "delivered"
+            ],
+            "title": "Observed Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "request_type",
+          "observed_status"
+        ],
+        "title": "ResolutionArgs",
+        "type": "object"
+      }
+    }
+  }
+]

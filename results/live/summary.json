@@ -1,50 +1,90 @@
 {
   "source": "live_openrouter",
-  "model_requested": "nvidia/nemotron-3.5-super-vl:free",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
   "temperature": 0,
   "max_tokens": 4096,
-  "interval_after_response": 4.0,
-  "max_validation_retries": 2,
+  "interval": 4,
+  "max_requests": 23,
+  "http_requests": 22,
+  "finished_at_utc": "2026-12-12T12:38:04.045609+00:00",
   "seed_order": 42,
-  "second_mode": "json_schema",
-  "python": "3.13.3",
-  "pydantic": "2.14.4",
-  "finished_at_utc": "2026-12-12T12:17:37.343877+00:00",
-  "http_requests": 24,
-  "metrics": {
-    "json_schema": {
-      "n": 12,
-      "first_json_rate_all": 1.0,
-      "first_pydantic_rate_all": 1.0,
-      "first_json_rate_answered": 1.0,
-      "first_pydantic_rate_answered": 1.0,
-      "final_success_rate": 1.0,
-      "mean_validation_retries": 0,
-      "mean_seconds": 12.001486763959596,
-      "mean_tokens_all": 1834.9166666666667,
-      "tokens_coverage": 1.0,
-      "mean_tokens_successful": 1834.9166666666667,
-      "mean_cost_usd_all": 0,
-      "mean_quality_all": 0.9833333333333334,
-      "transport_errors": 0,
-      "validation_exhausted": 0
+  "db_sha256": "0da911425d0426489acacafc7f06e2fc87ac70cffdcb629a3232b7417104753d",
+  "startup_measurements": [
+    {
+      "id": "01",
+      "backend": "mcp",
+      "seconds": 0.21178624988533556
     },
-    "prompt_only": {
-      "n": 12,
-      "first_json_rate_all": 0.9166666666666666,
-      "first_pydantic_rate_all": 0.9166666666666666,
-      "first_json_rate_answered": 1.0,
-      "first_pydantic_rate_answered": 1.0,
-      "final_success_rate": 0.9166666666666666,
-      "mean_validation_retries": 0,
-      "mean_seconds": 12.741293420142028,
-      "mean_tokens_all": null,
-      "tokens_coverage": 0.9166666666666666,
-      "mean_tokens_successful": 1812.909090909091,
-      "mean_cost_usd_all": null,
-      "mean_quality_all": 0.8833333333333333,
-      "transport_errors": 1,
-      "validation_exhausted": 0
+    {
+      "id": "01",
+      "backend": "direct",
+      "seconds": 0
+    },
+    {
+      "id": "02",
+      "backend": "mcp",
+      "seconds": 0.2330717919394374
+    },
+    {
+      "id": "02",
+      "backend": "direct",
+      "seconds": 0
+    },
+    {
+      "id": "03",
+      "backend": "direct",
+      "seconds": 0
+    },
+    {
+      "id": "03",
+      "backend": "mcp",
+      "seconds": 0.24402462504804134
+    },
+    {
+      "id": "04",
+      "backend": "mcp",
+      "seconds": 0.2149864169768989
+    },
+    {
+      "id": "04",
+      "backend": "direct",
+      "seconds": 0
+    },
+    {
+      "id": "05",
+      "backend": "mcp",
+      "seconds": 0.23864399990998209
+    },
+    {
+      "id": "05",
+      "backend": "direct",
+      "seconds": 0
+    }
+  ],
+  "metrics": {
+    "direct": {
+      "n": 5,
+      "task_success_rate": 1,
+      "mean_tool_precision": 1.0,
+      "mean_tool_recall": 1.0,
+      "mean_tool_calls": 1.4,
+      "mean_llm_calls": 2.2,
+      "mean_seconds": 14.186121466802433,
+      "mean_tool_seconds": 0.001532716816291213,
+      "tool_errors": 0,
+      "request_errors": 0
+    },
+    "mcp": {
+      "n": 5,
+      "task_success_rate": 1,
+      "mean_tool_precision": 1.0,
+      "mean_tool_recall": 1.0,
+      "mean_tool_calls": 1.4,
+      "mean_llm_calls": 2.2,
+      "mean_seconds": 13.157742133457214,
+      "mean_tool_seconds": 0.007662208238616586,
+      "tool_errors": 0,
+      "request_errors": 0
     }
   }
 }

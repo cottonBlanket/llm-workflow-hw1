@@ -1,0 +1,45 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD-1042",
+      "status": "shipped",
+      "paid": true,
+      "days_since_delivery": null
+    },
+    {
+      "order_id": "ORD-2007",
+      "status": "delivered",
+      "paid": true,
+      "days_since_delivery": 5
+    },
+    {
+      "order_id": "ORD-3099",
+      "status": "processing",
+      "paid": true,
+      "days_since_delivery": null
+    },
+    {
+      "order_id": "ORD-4014",
+      "status": "delivered",
+      "paid": true,
+      "days_since_delivery": 25
+    }
+  ],
+  "policies": [
+    {
+      "code": "DELIVERY-01",
+      "topic": "delivery",
+      "text": "При задержке оператор проверяет доставку. Срок и компенсацию без проверки обещать нельзя."
+    },
+    {
+      "code": "RETURN-14",
+      "topic": "return",
+      "text": "Учебное правило: для оплаченного доставленного заказа заявление на возврат допустимо в течение 14 дней после получения. Инструмент не выполняет возврат денег."
+    },
+    {
+      "code": "CANCEL-01",
+      "topic": "cancellation",
+      "text": "Учебное правило: заявление на отмену допустимо только до отправки, в статусе processing. Автоматической отмены нет."
+    }
+  ]
+}
