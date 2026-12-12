@@ -7,6 +7,7 @@ from review_app.client import APIError
 from review_app.models import ReplyPlan
 from review_app.generation import parse_json
 from .domain import OrderId,Status
+from .llm import validate_message
 
 class ToolAnswer(ReplyPlan):
     order_statuses:dict[OrderId,Status]
@@ -37,8 +38,14 @@ allowed_options — только разрешённые инструментом
 При фактическом вопросе action=thank, при жалобе investigate, при недостатке информации clarify.'''
 
 async def run_tools(client,backend,query,*,analysis=None,max_rounds=4,max_tool_calls=6):
+    if not isinstance(query,str) or len(query)>20000:
+        raise ValueError('query must be a string up to 20000 characters')
+    if not 1<=max_rounds<=8 or not 1<=max_tool_calls<=12:
+        raise ValueError('invalid execution limits')
     start=time.perf_counter()
-    tools=await backend.list_tools()
+    try:tools=await backend.list_tools()
+    except Exception:
+        return {'status':'tool_discovery_error','output':None,'seconds':time.perf_counter()-start,'tool_trace':[],'llm_trace':[],'backend':backend.name,'final_validation_retries':0}
     names={x['function']['name'] for x in tools}
     payload={'query':query}
     if analysis is not None:payload['validated_analysis']=analysis.model_dump()
@@ -51,7 +58,9 @@ async def run_tools(client,backend,query,*,analysis=None,max_rounds=4,max_tool_c
                 'llm_trace':llm,'backend':backend.name,'final_validation_retries':repairs}
     for _ in range(max_rounds):
         before=time.perf_counter()
-        try:reply=client.chat(messages,tools)
+        try:
+            reply=client.chat(messages,tools)
+            validate_message(reply.get('message'))
         except APIError as exc:
             llm.append({'error':exc.code,'detail':exc.detail,'seconds':time.perf_counter()-before,'usage':{}})
             return done('transport_error')

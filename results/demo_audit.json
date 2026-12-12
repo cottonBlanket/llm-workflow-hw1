@@ -1,0 +1,148 @@
+{
+  "source": "controlled_LLM_replies_actual_tools_not_live_LLM",
+  "review": "Заказ ORD-2007: хочу узнать, допустима ли заявка на возврат.",
+  "analysis_stage": {
+    "status": "success",
+    "output": {
+      "sentiment": "neutral",
+      "issue": "other",
+      "needs_clarification": false,
+      "order_id": "ORD-2007",
+      "risk_level": "none",
+      "confidence": 0.9,
+      "evidence": [
+        "заявка на возврат"
+      ],
+      "clarification_reason": null
+    },
+    "seconds": 0.0006058327853679657,
+    "attempts": [
+      {
+        "number": 1,
+        "repair_feedback": null,
+        "json_valid": true,
+        "pydantic_valid": true,
+        "raw": "{\"sentiment\": \"neutral\", \"issue\": \"other\", \"needs_clarification\": false, \"order_id\": \"ORD-2007\", \"risk_level\": \"none\", \"confidence\": 0.9, \"evidence\": [\"заявка на возврат\"], \"clarification_reason\": null}",
+        "usage": {},
+        "error": null,
+        "generation_id": null,
+        "model": null,
+        "finish_reason": "stop",
+        "seconds": 8.999835699796677e-06
+      }
+    ],
+    "validation_retries": 0
+  },
+  "tools_stage": {
+    "status": "success",
+    "output": {
+      "action": "investigate",
+      "reply": "Заявка на возврат допустима по учебным правилам. Никаких действий над заказом не выполнено.",
+      "order_statuses": {
+        "ORD-2007": "delivered"
+      },
+      "policy_codes": [
+        "RETURN-14"
+      ],
+      "allowed_options": [
+        "return_request"
+      ],
+      "sources": [
+        "get_order",
+        "check_resolution_options"
+      ]
+    },
+    "seconds": 0.004311332944780588,
+    "tool_trace": [
+      {
+        "name": "get_order",
+        "arguments": {
+          "order_id": "ORD-2007"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "order_id": "ORD-2007",
+            "status": "delivered",
+            "paid": true,
+            "days_since_delivery": 5
+          }
+        },
+        "seconds": 0.0012376250233501196
+      },
+      {
+        "name": "check_resolution_options",
+        "arguments": {
+          "order_id": "ORD-2007",
+          "request_type": "return",
+          "observed_status": "delivered"
+        },
+        "result": {
+          "ok": true,
+          "data": {
+            "order_id": "ORD-2007",
+            "eligible": true,
+            "reason": "within_14_day_window",
+            "policy_code": "RETURN-14",
+            "allowed_options": [
+              "return_request"
+            ],
+            "executed": false
+          }
+        },
+        "seconds": 0.0009405829478055239
+      }
+    ],
+    "llm_trace": [
+      {
+        "finish_reason": "tool_calls",
+        "usage": {},
+        "seconds": 9.084120392799377e-06,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "demo-1",
+              "type": "function",
+              "function": {
+                "name": "get_order",
+                "arguments": "{\"order_id\": \"ORD-2007\"}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "finish_reason": "tool_calls",
+        "usage": {},
+        "seconds": 1.4167046174407005e-05,
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "demo-2",
+              "type": "function",
+              "function": {
+                "name": "check_resolution_options",
+                "arguments": "{\"order_id\": \"ORD-2007\", \"request_type\": \"return\", \"observed_status\": \"delivered\"}"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "finish_reason": "stop",
+        "usage": {},
+        "seconds": 1.7625046893954277e-05,
+        "message": {
+          "role": "assistant",
+          "content": "{\"action\": \"investigate\", \"reply\": \"Заявка на возврат допустима по учебным правилам. Никаких действий над заказом не выполнено.\", \"order_statuses\": {\"ORD-2007\": \"delivered\"}, \"policy_codes\": [\"RETURN-14\"], \"allowed_options\": [\"return_request\"], \"sources\": [\"get_order\", \"check_resolution_options\"]}"
+        }
+      }
+    ],
+    "backend": "mcp",
+    "final_validation_retries": 0
+  }
+}
