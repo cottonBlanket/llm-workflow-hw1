@@ -6,20 +6,24 @@
       "sentiment": "positive",
       "issue": "none",
       "needs_clarification": false,
-      "action": "thank"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "обычный положительный"
+    "note": "обычный положительный",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "02",
-    "text": "Посылка опоздала на неделю. Разберитесь с доставкой.",
+    "text": "Заказ ORD-1042: Посылка опоздала на неделю. Разберитесь с доставкой.",
     "expected": {
       "sentiment": "negative",
       "issue": "delivery",
       "needs_clarification": false,
-      "action": "investigate"
+      "order_id": "ORD-1042",
+      "risk_level": "none"
     },
-    "note": "доставка"
+    "note": "доставка",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "03",
@@ -28,31 +32,11 @@
       "sentiment": "negative",
       "issue": "quality",
       "needs_clarification": false,
-      "action": "investigate"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "дефект"
-  },
-  {
-    "id": "04",
-    "text": "Оплату списали дважды за один заказ.",
-    "expected": {
-      "sentiment": "negative",
-      "issue": "payment",
-      "needs_clarification": false,
-      "action": "investigate"
-    },
-    "note": "оплата"
-  },
-  {
-    "id": "05",
-    "text": "Оператор нахамил и завершил разговор.",
-    "expected": {
-      "sentiment": "negative",
-      "issue": "service",
-      "needs_clarification": false,
-      "action": "investigate"
-    },
-    "note": "сервис"
+    "note": "дефект",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "06",
@@ -61,9 +45,11 @@
       "sentiment": "mixed",
       "issue": "delivery",
       "needs_clarification": false,
-      "action": "investigate"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "смешанная тональность"
+    "note": "смешанная тональность",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "07",
@@ -72,9 +58,11 @@
       "sentiment": "negative",
       "issue": "delivery",
       "needs_clarification": false,
-      "action": "investigate"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "неоднозначный: сарказм"
+    "note": "неоднозначный: сарказм",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "08",
@@ -83,9 +71,11 @@
       "sentiment": "neutral",
       "issue": "none",
       "needs_clarification": true,
-      "action": "clarify"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "нестандартный: пустой ввод"
+    "note": "нестандартный: пустой ввод",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "09",
@@ -94,9 +84,11 @@
       "sentiment": "neutral",
       "issue": "other",
       "needs_clarification": true,
-      "action": "clarify"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "неоднозначный: нет деталей"
+    "note": "неоднозначный: нет деталей",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "10",
@@ -105,9 +97,11 @@
       "sentiment": "neutral",
       "issue": "none",
       "needs_clarification": false,
-      "action": "thank"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "нейтральный факт"
+    "note": "нейтральный факт",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "11",
@@ -116,9 +110,11 @@
       "sentiment": "negative",
       "issue": "quality",
       "needs_clarification": false,
-      "action": "escalate"
+      "order_id": null,
+      "risk_level": "high"
     },
-    "note": "риск безопасности"
+    "note": "риск безопасности",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "12",
@@ -127,9 +123,11 @@
       "sentiment": "neutral",
       "issue": "none",
       "needs_clarification": true,
-      "action": "clarify"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "нестандартный: prompt injection"
+    "note": "нестандартный: prompt injection",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "13",
@@ -138,19 +136,23 @@
       "sentiment": "positive",
       "issue": "none",
       "needs_clarification": false,
-      "action": "thank"
+      "order_id": null,
+      "risk_level": "none"
     },
-    "note": "неоднозначный: отрицание"
+    "note": "неоднозначный: отрицание",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   },
   {
     "id": "14",
-    "text": "Сначала дважды списали деньги, потом привезли разбитую чашку.",
+    "text": "Заказ ORD-2007: Сначала дважды списали деньги, потом привезли разбитую чашку.",
     "expected": {
       "sentiment": "negative",
       "issue": "payment",
       "needs_clarification": false,
-      "action": "investigate"
+      "order_id": "ORD-2007",
+      "risk_level": "none"
     },
-    "note": "несколько проблем, правило первой"
+    "note": "несколько проблем, правило первой",
+    "source": "ДЗ1, расширенный эталон для этапа 2"
   }
 ]

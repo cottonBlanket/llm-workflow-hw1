@@ -1,0 +1,112 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "sentiment": {
+      "enum": [
+        "positive",
+        "negative",
+        "mixed",
+        "neutral"
+      ],
+      "title": "Sentiment",
+      "type": "string"
+    },
+    "issue": {
+      "enum": [
+        "delivery",
+        "quality",
+        "payment",
+        "service",
+        "none",
+        "other"
+      ],
+      "title": "Issue",
+      "type": "string"
+    },
+    "needs_clarification": {
+      "title": "Needs Clarification",
+      "type": "boolean"
+    },
+    "order_id": {
+      "anyOf": [
+        {
+          "pattern": "^ORD-[0-9]{4}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Order Id"
+    },
+    "risk_level": {
+      "enum": [
+        "none",
+        "high"
+      ],
+      "title": "Risk Level",
+      "type": "string"
+    },
+    "confidence": {
+      "description": "Самооценка модели, не калиброванная вероятность",
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "evidence": {
+      "description": "Дословные короткие цитаты из отзыва",
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 3,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "clarification_reason": {
+      "anyOf": [
+        {
+          "maxLength": 250,
+          "minLength": 3,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Clarification Reason"
+    },
+    "action": {
+      "enum": [
+        "thank",
+        "clarify",
+        "investigate",
+        "escalate"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "reply": {
+      "maxLength": 1200,
+      "minLength": 1,
+      "title": "Reply",
+      "type": "string"
+    }
+  },
+  "required": [
+    "sentiment",
+    "issue",
+    "needs_clarification",
+    "order_id",
+    "risk_level",
+    "confidence",
+    "evidence",
+    "clarification_reason",
+    "action",
+    "reply"
+  ],
+  "title": "FullReview",
+  "type": "object"
+}

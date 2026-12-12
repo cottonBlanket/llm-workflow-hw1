@@ -1,0 +1,306 @@
+{
+  "source": "scripted_test_double_not_live_LLM",
+  "success": {
+    "status": "success",
+    "output": {
+      "sentiment": "negative",
+      "issue": "delivery",
+      "needs_clarification": false,
+      "order_id": "ORD-1042",
+      "risk_level": "none",
+      "confidence": 0.9,
+      "evidence": [
+        "опоздала на неделю"
+      ],
+      "clarification_reason": null,
+      "action": "investigate",
+      "reply": "Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа."
+    },
+    "stages": {
+      "analysis": {
+        "status": "success",
+        "output": {
+          "sentiment": "negative",
+          "issue": "delivery",
+          "needs_clarification": false,
+          "order_id": "ORD-1042",
+          "risk_level": "none",
+          "confidence": 0.9,
+          "evidence": [
+            "опоздала на неделю"
+          ],
+          "clarification_reason": null
+        },
+        "seconds": 1.679197885096073e-05,
+        "attempts": [
+          {
+            "number": 1,
+            "repair_feedback": null,
+            "json_valid": true,
+            "pydantic_valid": true,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 0.9, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": null,
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 6.624963134527206e-06
+          }
+        ],
+        "validation_retries": 0
+      },
+      "plan": {
+        "status": "success",
+        "output": {
+          "action": "investigate",
+          "reply": "Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа."
+        },
+        "seconds": 1.2832926586270332e-05,
+        "attempts": [
+          {
+            "number": 1,
+            "repair_feedback": null,
+            "json_valid": true,
+            "pydantic_valid": true,
+            "raw": "{\"action\": \"investigate\", \"reply\": \"Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа.\"}",
+            "usage": {},
+            "error": null,
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 5.541834980249405e-06
+          }
+        ],
+        "validation_retries": 0
+      }
+    }
+  },
+  "validation_repaired": {
+    "status": "success",
+    "output": {
+      "sentiment": "negative",
+      "issue": "delivery",
+      "needs_clarification": false,
+      "order_id": "ORD-1042",
+      "risk_level": "none",
+      "confidence": 0.9,
+      "evidence": [
+        "опоздала на неделю"
+      ],
+      "clarification_reason": null,
+      "action": "investigate",
+      "reply": "Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа."
+    },
+    "stages": {
+      "analysis": {
+        "status": "success",
+        "output": {
+          "sentiment": "negative",
+          "issue": "delivery",
+          "needs_clarification": false,
+          "order_id": "ORD-1042",
+          "risk_level": "none",
+          "confidence": 0.9,
+          "evidence": [
+            "опоздала на неделю"
+          ],
+          "clarification_reason": null
+        },
+        "seconds": 0.0004448750987648964,
+        "attempts": [
+          {
+            "number": 1,
+            "repair_feedback": null,
+            "json_valid": true,
+            "pydantic_valid": false,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 1.4, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": "validation_error",
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 1.3958895578980446e-05,
+            "validation_errors": [
+              {
+                "type": "less_than_equal",
+                "loc": [
+                  "confidence"
+                ],
+                "msg": "Input should be less than or equal to 1"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "repair_feedback": "Исправь ошибки в предыдущем JSON, не меняя факты отзыва: [{\"type\": \"less_than_equal\", \"loc\": [\"confidence\"], \"msg\": \"Input should be less than or equal to 1\"}]",
+            "json_valid": true,
+            "pydantic_valid": true,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 0.9, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": null,
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 1.2667151167988777e-05
+          }
+        ],
+        "validation_retries": 1
+      },
+      "plan": {
+        "status": "success",
+        "output": {
+          "action": "investigate",
+          "reply": "Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа."
+        },
+        "seconds": 1.6416190192103386e-05,
+        "attempts": [
+          {
+            "number": 1,
+            "repair_feedback": null,
+            "json_valid": true,
+            "pydantic_valid": true,
+            "raw": "{\"action\": \"investigate\", \"reply\": \"Сожалеем о задержке. Для уточнения причин потребуется проверить доставку заказа.\"}",
+            "usage": {},
+            "error": null,
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 6.3749030232429504e-06
+          }
+        ],
+        "validation_retries": 0
+      }
+    }
+  },
+  "json_repaired": {
+    "status": "success",
+    "output": {
+      "sentiment": "negative",
+      "issue": "delivery",
+      "needs_clarification": false,
+      "order_id": "ORD-1042",
+      "risk_level": "none",
+      "confidence": 0.9,
+      "evidence": [
+        "опоздала на неделю"
+      ],
+      "clarification_reason": null
+    },
+    "seconds": 3.220816142857075e-05,
+    "attempts": [
+      {
+        "number": 1,
+        "repair_feedback": null,
+        "json_valid": false,
+        "pydantic_valid": false,
+        "raw": "```json\n{}\n```",
+        "usage": {},
+        "error": "invalid_json",
+        "generation_id": null,
+        "model": null,
+        "finish_reason": "stop",
+        "seconds": 4.082918167114258e-06,
+        "validation_errors": [
+          {
+            "message": "Expecting value: line 1 column 1 (char 0)"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "repair_feedback": "invalid_json: верни один синтаксически корректный JSON-объект без Markdown.",
+        "json_valid": true,
+        "pydantic_valid": true,
+        "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 0.9, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+        "usage": {},
+        "error": null,
+        "generation_id": null,
+        "model": null,
+        "finish_reason": "stop",
+        "seconds": 8.292030543088913e-06
+      }
+    ],
+    "validation_retries": 1
+  },
+  "retry_exhausted": {
+    "status": "analysis_failed",
+    "output": null,
+    "stages": {
+      "analysis": {
+        "status": "validation_exhausted",
+        "output": null,
+        "seconds": 6.16670586168766e-05,
+        "attempts": [
+          {
+            "number": 1,
+            "repair_feedback": null,
+            "json_valid": true,
+            "pydantic_valid": false,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 1.4, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": "validation_error",
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 7.667113095521927e-06,
+            "validation_errors": [
+              {
+                "type": "less_than_equal",
+                "loc": [
+                  "confidence"
+                ],
+                "msg": "Input should be less than or equal to 1"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "repair_feedback": "Исправь ошибки в предыдущем JSON, не меняя факты отзыва: [{\"type\": \"less_than_equal\", \"loc\": [\"confidence\"], \"msg\": \"Input should be less than or equal to 1\"}]",
+            "json_valid": true,
+            "pydantic_valid": false,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 1.4, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": "validation_error",
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 9.00006853044033e-06,
+            "validation_errors": [
+              {
+                "type": "less_than_equal",
+                "loc": [
+                  "confidence"
+                ],
+                "msg": "Input should be less than or equal to 1"
+              }
+            ]
+          },
+          {
+            "number": 3,
+            "repair_feedback": "Исправь ошибки в предыдущем JSON, не меняя факты отзыва: [{\"type\": \"less_than_equal\", \"loc\": [\"confidence\"], \"msg\": \"Input should be less than or equal to 1\"}]",
+            "json_valid": true,
+            "pydantic_valid": false,
+            "raw": "{\"sentiment\": \"negative\", \"issue\": \"delivery\", \"needs_clarification\": false, \"order_id\": \"ORD-1042\", \"risk_level\": \"none\", \"confidence\": 1.4, \"evidence\": [\"опоздала на неделю\"], \"clarification_reason\": null}",
+            "usage": {},
+            "error": "validation_error",
+            "generation_id": null,
+            "model": null,
+            "finish_reason": "stop",
+            "seconds": 9.333016350865364e-06,
+            "validation_errors": [
+              {
+                "type": "less_than_equal",
+                "loc": [
+                  "confidence"
+                ],
+                "msg": "Input should be less than or equal to 1"
+              }
+            ]
+          }
+        ],
+        "validation_retries": 2
+      }
+    }
+  },
+  "exhausted_calls": 3
+}
