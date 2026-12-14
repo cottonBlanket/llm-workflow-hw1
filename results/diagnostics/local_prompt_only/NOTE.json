@@ -1,0 +1,6 @@
+{
+  "status": "interrupted_format_pilot",
+  "reason": "Prompt-only small local model produces non-JSON; final comparison uses uniform JSON constrained decoding, same retrieval results.",
+  "included_in_main_comparison": false,
+  "limitation": "Prompt/decoder adapted after inspecting some test outputs. Results are exploratory, not untouched held-out performance."
+}

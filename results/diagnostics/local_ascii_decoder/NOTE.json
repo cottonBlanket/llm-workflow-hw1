@@ -1,0 +1,4 @@
+{
+  "included_in_main_comparison": false,
+  "reason": "Found a bridge bug: JsonSchemaParser initialized with default ASCII alphabet. TokenEnforcer later setting config did not update existing context. Fixed by initializing parser with tokenizer alphabet; Russian regression test added. Full comparison rerun after fix."
+}

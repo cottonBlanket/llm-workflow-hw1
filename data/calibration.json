@@ -1,0 +1,48 @@
+{
+  "method": "maximize balanced accuracy on disjoint dev; tie -> more conservative threshold",
+  "threshold": 0.8653139173984528,
+  "balanced_accuracy": 0.875,
+  "dev_rows": [
+    {
+      "query": "Как долго хранится посылка в ПВЗ?",
+      "answerable": true,
+      "dense_max": 0.8301520943641663
+    },
+    {
+      "query": "После получения прошло 12 дней, оплата была, доступен возврат?",
+      "answerable": true,
+      "dense_max": 0.8898564577102661
+    },
+    {
+      "query": "Что означает shipped?",
+      "answerable": true,
+      "dense_max": 0.8787781596183777
+    },
+    {
+      "query": "Какие данные нужны если списали два раза?",
+      "answerable": true,
+      "dense_max": 0.8687838315963745
+    },
+    {
+      "query": "Как сварить борщ?",
+      "answerable": false,
+      "dense_max": 0.7665727138519287
+    },
+    {
+      "query": "Курс евро на бирже сегодня?",
+      "answerable": false,
+      "dense_max": 0.7878957986831665
+    },
+    {
+      "query": "Кто победил в футбольном матче вчера?",
+      "answerable": false,
+      "dense_max": 0.7337419390678406
+    },
+    {
+      "query": "Точный личный баланс бонусов клиента сейчас?",
+      "answerable": false,
+      "dense_max": 0.861844003200531
+    }
+  ],
+  "fixed_before_test": true
+}

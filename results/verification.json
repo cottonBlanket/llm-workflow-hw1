@@ -1,0 +1,22 @@
+{
+  "tests": {
+    "command": "RUN_LOCAL_LLM_TESTS=1 python -m unittest discover -s tests -v",
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "includes": "actual GPU local JSON generation, actual E5, read-only SQLite, real MCP stdio, provenance, limits and regression checks"
+  },
+  "retrieval_pairs": 80,
+  "retrieval_timing_trials": 240,
+  "llm_comparison_rows": 40,
+  "local_generations_primary": 28,
+  "http_requests_primary": 0,
+  "api_cost_primary": 0,
+  "real_agent_mcp": "completed",
+  "hashes": {
+    "data/rag_cases.json": "c2de42f6d4136b751aea0f744d800521a73ef9def8994fa405e0c9e62f00700b",
+    "data/rag_dev.json": "8bbf58236f8bd64a42f46764124dd4c1b68390c18823aa1468ac31b613dacb2e",
+    "data/calibration.json": "305ff34ec09d290707dcbdc407e8d37296f957974231044a78df30451cd5a572",
+    "data/rag_index/vectors.npz": "20ec8958cf7297b98a8c38922e86d74a76609bf5ebc3c2c0e8f62ce310c71c5d"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "config": "baseline",
+  "answer_mode": "extractive",
+  "k": 3,
+  "reason": "All methods have Recall@3=1 on the small test corpus. Hybrid lowers MRR; Parent nearly doubles context. No convincing general gain justifies added complexity/volume. Advanced variants remain selectable. Exploratory model-specific selection; no held-out confirmation."
+}

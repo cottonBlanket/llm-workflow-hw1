@@ -1,0 +1,6 @@
+{
+  "status": "interrupted_on_daily_free_model_limit",
+  "reason": "HTTP 429 free-models-per-day",
+  "included_in_main_comparison": false,
+  "notes": "Three successful remote generation inputs preceded quota exhaustion. The interrupted run is preserved. Full four-way generation comparison is rerun separately with one local model."
+}

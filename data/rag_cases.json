@@ -1,0 +1,344 @@
+[
+  {
+    "id": "01",
+    "query": "Сколько обычно едет заказ после передачи перевозчику?",
+    "type": "fact",
+    "relevant_sections": [
+      "DEL-WINDOW"
+    ],
+    "expected_facts": [
+      [
+        "2",
+        "5",
+        "рабоч"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "02",
+    "query": "Получил и оплатил товар ровно 14 дней назад. Ещё можно подать заявку на возврат?",
+    "type": "paraphrase",
+    "relevant_sections": [
+      "RET-ELIG"
+    ],
+    "expected_facts": [
+      [
+        "14",
+        "включ"
+      ],
+      [
+        "оплач",
+        "достав"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "03",
+    "query": "Что надо для QR-RET14 и куда потом нести посылку?",
+    "type": "identifier",
+    "relevant_sections": [
+      "RET-PROCESS"
+    ],
+    "expected_facts": [
+      [
+        "номер",
+        "причин"
+      ],
+      [
+        "оператор",
+        "QR"
+      ],
+      [
+        "пункт",
+        "Север"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "04",
+    "query": "При PAY-DUP2 какие реквизиты допустимо попросить у клиента?",
+    "type": "identifier",
+    "relevant_sections": [
+      "PAY-DUP"
+    ],
+    "expected_facts": [
+      [
+        "дат",
+        "сумм"
+      ],
+      [
+        "четыр",
+        "цифр"
+      ],
+      [
+        "CVV",
+        "запр"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "05",
+    "query": "Бот сказал, что DEF-48 гарантирует ремонт за 48 часов. Это правда?",
+    "type": "identifier",
+    "relevant_sections": [
+      "WAR-DEFECT"
+    ],
+    "expected_facts": [
+      [
+        "идентификатор"
+      ],
+      [
+        "не",
+        "48"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "06",
+    "query": "Заказ уже shipped. Можно отменить и поменять адрес?",
+    "type": "multi",
+    "relevant_sections": [
+      "CAN-ELIG",
+      "CAN-ADDRESS"
+    ],
+    "expected_facts": [
+      [
+        "shipped",
+        "недоступ"
+      ],
+      [
+        "адрес",
+        "не",
+        "обещ"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "07",
+    "query": "Какой срок хранения в пункте выдачи и на сколько его можно продлить?",
+    "type": "fact",
+    "relevant_sections": [
+      "PUP-HOLD"
+    ],
+    "expected_facts": [
+      [
+        "5",
+        "календар"
+      ],
+      [
+        "2",
+        "дн"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "08",
+    "query": "Когда вернут оплату после подтверждения отмены, а когда после приёмки возврата?",
+    "type": "multi",
+    "relevant_sections": [
+      "CAN-PAY",
+      "RET-MONEY"
+    ],
+    "expected_facts": [
+      [
+        "5",
+        "рабоч"
+      ],
+      [
+        "7",
+        "рабоч"
+      ],
+      [
+        "проверк"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "09",
+    "query": "Как работает NORTH10 для оплаченного заказа?",
+    "type": "identifier",
+    "relevant_sections": [
+      "PAY-PROMO"
+    ],
+    "expected_facts": [
+      [
+        "10"
+      ],
+      [
+        "3000"
+      ],
+      [
+        "не",
+        "оплач"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "10",
+    "query": "У меня вещь не того размера. Есть автоматическая замена на другой?",
+    "type": "paraphrase",
+    "relevant_sections": [
+      "WAR-SIZE"
+    ],
+    "expected_facts": [
+      [
+        "автомат",
+        "нет"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "11",
+    "query": "Как поступить если посылка в пути дольше пяти рабочих дней, какие данные собрать?",
+    "type": "paraphrase",
+    "relevant_sections": [
+      "DEL-LATE"
+    ],
+    "expected_facts": [
+      [
+        "номер",
+        "дат"
+      ],
+      [
+        "оператор"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "12",
+    "query": "Сколько бонусов начислят и какую часть новой покупки разрешено ими оплатить?",
+    "type": "multi",
+    "relevant_sections": [
+      "LOY-EARN",
+      "LOY-SPEND"
+    ],
+    "expected_facts": [
+      [
+        "3",
+        "процент"
+      ],
+      [
+        "20",
+        "процент"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "13",
+    "query": "В коробке не хватает кабеля. Что уточнить и можно ли сразу обещать досылку?",
+    "type": "paraphrase",
+    "relevant_sections": [
+      "WAR-MISSING"
+    ],
+    "expected_facts": [
+      [
+        "номер",
+        "детал"
+      ],
+      [
+        "не",
+        "обещ"
+      ]
+    ],
+    "llm_subset": true
+  },
+  {
+    "id": "14",
+    "query": "Оплатил, но письмо с чеком не пришло. К кому идти?",
+    "type": "fact",
+    "relevant_sections": [
+      "PAY-RECEIPT"
+    ],
+    "expected_facts": [
+      [
+        "спам"
+      ],
+      [
+        "оператор"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "15",
+    "query": "Что означают processing, shipped и delivered?",
+    "type": "identifier",
+    "relevant_sections": [
+      "DEL-STATUS"
+    ],
+    "expected_facts": [
+      [
+        "собира"
+      ],
+      [
+        "достав"
+      ],
+      [
+        "доставлен"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "16",
+    "query": "Что нельзя повторять в публичном ответе на отзыв и где продолжить разговор?",
+    "type": "multi",
+    "relevant_sections": [
+      "SUP-PRIV"
+    ],
+    "expected_facts": [
+      [
+        "телефон",
+        "адрес"
+      ],
+      [
+        "закрыт"
+      ]
+    ],
+    "llm_subset": false
+  },
+  {
+    "id": "17",
+    "query": "Какая погода завтра в Екатеринбурге?",
+    "type": "absent",
+    "relevant_sections": [],
+    "expected_facts": [],
+    "llm_subset": true
+  },
+  {
+    "id": "18",
+    "query": "Какой точный остаток кроссовок размера 43 на складе сейчас?",
+    "type": "absent",
+    "relevant_sections": [],
+    "expected_facts": [],
+    "llm_subset": true
+  },
+  {
+    "id": "19",
+    "query": "Сколько бонусов на личном счёте покупателя Ивана сейчас?",
+    "type": "absent",
+    "relevant_sections": [],
+    "expected_facts": [],
+    "llm_subset": false
+  },
+  {
+    "id": "20",
+    "query": "Какая сейчас точная дата прибытия моего заказа ORD-1042?",
+    "type": "absent",
+    "relevant_sections": [],
+    "expected_facts": [],
+    "llm_subset": false
+  }
+]

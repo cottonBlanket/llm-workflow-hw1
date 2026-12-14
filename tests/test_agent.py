@@ -237,9 +237,37 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
     async def test_continue_saved_final_uses_verified_observations(self):
         from agent_app.continuation import continue_final
 
-        expected = json.loads((ROOT / "results/continuation.json").read_text())[
-            "final_stage"
-        ]["output"]
+        expected = answered()
+        from tools_app.domain import Store
+        from agent_app.core import State
+
+        state = State("Статус ORD-1042?")
+        state.observe(
+            "get_order",
+            {"order_id": "ORD-1042"},
+            Store(self.db).dispatch("get_order", {"order_id": "ORD-1042"}),
+            0,
+        )
+        source = Path(self.tmp.name) / "saved_runs.json"
+        source.write_text(
+            json.dumps(
+                [
+                    {
+                        "id": "12",
+                        "architecture": "workflow",
+                        "fault": None,
+                        "query": "Статус ORD-1042?",
+                        "max_steps": 6,
+                        "trajectory": [
+                            {"type": "validated_plan", "result": {"output": PLAN}},
+                            *state.events,
+                            {"type": "llm", "error": "request_budget_exhausted"},
+                        ],
+                    }
+                ],
+                ensure_ascii=False,
+            )
+        )
 
         class Counted(ScriptedClient):
             requests = 0
@@ -251,7 +279,7 @@ class AgentTests(unittest.IsolatedAsyncioTestCase):
         client = Counted(complete=[expected])
         value = continue_final(
             client,
-            ROOT / "results/live/runs.json",
+            source,
             Path(self.tmp.name) / "continued.json",
             self.db,
         )

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "delivery",
+    "title": "Доставка и статусы заказа",
+    "path": "knowledge/delivery.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "returns",
+    "title": "Возврат и оформление заявки",
+    "path": "knowledge/returns.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "cancel",
+    "title": "Отмена и изменение заказа",
+    "path": "knowledge/cancel.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "payments",
+    "title": "Оплата и промокоды",
+    "path": "knowledge/payments.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "warranty",
+    "title": "Качество товара и гарантийные обращения",
+    "path": "knowledge/warranty.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "loyalty",
+    "title": "Бонусная программа",
+    "path": "knowledge/loyalty.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "pickup",
+    "title": "Пункт выдачи и хранение",
+    "path": "knowledge/pickup.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  },
+  {
+    "id": "support",
+    "title": "Правила безопасной поддержки",
+    "path": "knowledge/support.md",
+    "version": "1.0",
+    "updated": "2026-12-15",
+    "type": "synthetic_store_policy"
+  }
+]

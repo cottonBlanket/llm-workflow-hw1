@@ -1,0 +1,408 @@
+{
+  "method": "Qualitative inspection of all 32 answerable outputs and 8 gate-refusal rows against frozen expected fact groups and source corpus; not independent or blinded human evaluation. Claim relevance: directly answers or is necessary to answer the question. Full answer: all required groups covered; extra text measured separately. Truth here means agreement with synthetic corpus, not real-world/legal validity.",
+  "warning": "Status accuracy=1 and quote validity=1 are not completeness=1. Keyword proxy can falsely count words in an unrelated quoted sentence.",
+  "summary": {
+    "baseline": {
+      "faithfulness": 1.0,
+      "mean_required_fact_coverage": 0.6666666666666666,
+      "mean_claim_relevance": 0.4270833333333333,
+      "complete_answer_rate": 0.5
+    },
+    "hybrid": {
+      "faithfulness": 1.0,
+      "mean_required_fact_coverage": 0.5416666666666666,
+      "mean_claim_relevance": 0.47916666666666663,
+      "complete_answer_rate": 0.375
+    },
+    "parent": {
+      "faithfulness": 1.0,
+      "mean_required_fact_coverage": 0.6875,
+      "mean_claim_relevance": 0.46875,
+      "complete_answer_rate": 0.5
+    },
+    "hybrid_parent": {
+      "faithfulness": 1.0,
+      "mean_required_fact_coverage": 0.6041666666666666,
+      "mean_claim_relevance": 0.5,
+      "complete_answer_rate": 0.375
+    }
+  },
+  "rows": [
+    {
+      "id": "06",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.3333333333333333,
+      "complete_answer": false,
+      "notes": "Две группы: недоступность отмены shipped и запрет обещать смену адреса. Baseline выбирает только отмену; hybrid только адрес. Parent-варианты выбирают приватность и отличие заявки от выполненного действия, не отвечая прямо на оба вопроса."
+    },
+    {
+      "id": "08",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.3333333333333333,
+      "claim_relevance_precision": 1,
+      "complete_answer": false,
+      "notes": "Три группы: до 5 рабочих дней после отмены, до 7 после возврата, привязка к проверке товара. Baseline/parent содержат все; hybrid-варианты пропускают оба числа и сохраняют только события отсчёта/проверки."
+    },
+    {
+      "id": "03",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.3333333333333333,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три требуемые группы: номер+причина, QR-код оператора, пункт Север. Большинство вариантов выбирают только место приёма; hybrid не выбирает ни одну полную группу. Parent содержит весь нужный раздел, но селектор не использует его полностью."
+    },
+    {
+      "id": "01",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Диапазон 2–5 рабочих дней дан верно; второе предложение об адресе/приватности не отвечает на вопрос."
+    },
+    {
+      "id": "04",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.6666666666666666,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три группы: даты+суммы, последние четыре цифры, запрет CVV/кодов. Parent даёт первые две; baseline/hybrid дают определение обращения вместо реквизитов. Запрет CVV не выбран ни в одном варианте."
+    },
+    {
+      "id": "06",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.6666666666666666,
+      "complete_answer": false,
+      "notes": "Две группы: недоступность отмены shipped и запрет обещать смену адреса. Baseline выбирает только отмену; hybrid только адрес. Parent-варианты выбирают приватность и отличие заявки от выполненного действия, не отвечая прямо на оба вопроса."
+    },
+    {
+      "id": "08",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.3333333333333333,
+      "claim_relevance_precision": 1,
+      "complete_answer": false,
+      "notes": "Три группы: до 5 рабочих дней после отмены, до 7 после возврата, привязка к проверке товара. Baseline/parent содержат все; hybrid-варианты пропускают оба числа и сохраняют только события отсчёта/проверки."
+    },
+    {
+      "id": "13",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Две группы: номер заказа+недостающая деталь и отсутствие обещания досылки. Baseline/parent/hybrid_parent дают сбор данных, hybrid — запрет обещания. Ни один вариант не выбирает обе группы; встречается нерелевантный текст о размерах/задержке."
+    },
+    {
+      "id": "17",
+      "config": "hybrid_parent",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "18",
+      "config": "hybrid",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "17",
+      "config": "parent",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "04",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.6666666666666666,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три группы: даты+суммы, последние четыре цифры, запрет CVV/кодов. Parent даёт первые две; baseline/hybrid дают определение обращения вместо реквизитов. Запрет CVV не выбран ни в одном варианте."
+    },
+    {
+      "id": "02",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Условие оплаты, delivered и граница 14 дней приведены. Дополнительные предложения частично не относятся к вопросу."
+    },
+    {
+      "id": "03",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.3333333333333333,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три требуемые группы: номер+причина, QR-код оператора, пункт Север. Большинство вариантов выбирают только место приёма; hybrid не выбирает ни одну полную группу. Parent содержит весь нужный раздел, но селектор не использует его полностью."
+    },
+    {
+      "id": "18",
+      "config": "hybrid_parent",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "13",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.25,
+      "complete_answer": false,
+      "notes": "Две группы: номер заказа+недостающая деталь и отсутствие обещания досылки. Baseline/parent/hybrid_parent дают сбор данных, hybrid — запрет обещания. Ни один вариант не выбирает обе группы; встречается нерелевантный текст о размерах/задержке."
+    },
+    {
+      "id": "02",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Условие оплаты, delivered и граница 14 дней приведены. Дополнительные предложения частично не относятся к вопросу."
+    },
+    {
+      "id": "06",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0,
+      "claim_relevance_precision": 0,
+      "complete_answer": false,
+      "notes": "Две группы: недоступность отмены shipped и запрет обещать смену адреса. Baseline выбирает только отмену; hybrid только адрес. Parent-варианты выбирают приватность и отличие заявки от выполненного действия, не отвечая прямо на оба вопроса."
+    },
+    {
+      "id": "08",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.75,
+      "complete_answer": true,
+      "notes": "Три группы: до 5 рабочих дней после отмены, до 7 после возврата, привязка к проверке товара. Baseline/parent содержат все; hybrid-варианты пропускают оба числа и сохраняют только события отсчёта/проверки."
+    },
+    {
+      "id": "01",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Диапазон 2–5 рабочих дней дан верно; второе предложение об адресе/приватности не отвечает на вопрос."
+    },
+    {
+      "id": "17",
+      "config": "baseline",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "02",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.6666666666666666,
+      "complete_answer": true,
+      "notes": "Условие оплаты, delivered и граница 14 дней приведены. Дополнительные предложения частично не относятся к вопросу."
+    },
+    {
+      "id": "04",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0,
+      "claim_relevance_precision": 0,
+      "complete_answer": false,
+      "notes": "Три группы: даты+суммы, последние четыре цифры, запрет CVV/кодов. Parent даёт первые две; baseline/hybrid дают определение обращения вместо реквизитов. Запрет CVV не выбран ни в одном варианте."
+    },
+    {
+      "id": "17",
+      "config": "hybrid",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "08",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Три группы: до 5 рабочих дней после отмены, до 7 после возврата, привязка к проверке товара. Baseline/parent содержат все; hybrid-варианты пропускают оба числа и сохраняют только события отсчёта/проверки."
+    },
+    {
+      "id": "05",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.3333333333333333,
+      "complete_answer": true,
+      "notes": "Первое предложение всех вариантов правильно отрицает обещание ремонта за 48 часов и объясняет идентификатор. Hybrid выбирает много лишних предложений."
+    },
+    {
+      "id": "05",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Первое предложение всех вариантов правильно отрицает обещание ремонта за 48 часов и объясняет идентификатор. Hybrid выбирает много лишних предложений."
+    },
+    {
+      "id": "03",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.3333333333333333,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три требуемые группы: номер+причина, QR-код оператора, пункт Север. Большинство вариантов выбирают только место приёма; hybrid не выбирает ни одну полную группу. Parent содержит весь нужный раздел, но селектор не использует его полностью."
+    },
+    {
+      "id": "18",
+      "config": "parent",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "04",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0,
+      "claim_relevance_precision": 0,
+      "complete_answer": false,
+      "notes": "Три группы: даты+суммы, последние четыре цифры, запрет CVV/кодов. Parent даёт первые две; baseline/hybrid дают определение обращения вместо реквизитов. Запрет CVV не выбран ни в одном варианте."
+    },
+    {
+      "id": "05",
+      "config": "baseline",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Первое предложение всех вариантов правильно отрицает обещание ремонта за 48 часов и объясняет идентификатор. Hybrid выбирает много лишних предложений."
+    },
+    {
+      "id": "01",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Диапазон 2–5 рабочих дней дан верно; второе предложение об адресе/приватности не отвечает на вопрос."
+    },
+    {
+      "id": "13",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Две группы: номер заказа+недостающая деталь и отсутствие обещания досылки. Baseline/parent/hybrid_parent дают сбор данных, hybrid — запрет обещания. Ни один вариант не выбирает обе группы; встречается нерелевантный текст о размерах/задержке."
+    },
+    {
+      "id": "18",
+      "config": "baseline",
+      "kind": "absent",
+      "correct_refusal": true,
+      "origin": "deterministic_retrieval_gate"
+    },
+    {
+      "id": "02",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Условие оплаты, delivered и граница 14 дней приведены. Дополнительные предложения частично не относятся к вопросу."
+    },
+    {
+      "id": "06",
+      "config": "hybrid_parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0,
+      "claim_relevance_precision": 0,
+      "complete_answer": false,
+      "notes": "Две группы: недоступность отмены shipped и запрет обещать смену адреса. Baseline выбирает только отмену; hybrid только адрес. Parent-варианты выбирают приватность и отличие заявки от выполненного действия, не отвечая прямо на оба вопроса."
+    },
+    {
+      "id": "13",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0.5,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Две группы: номер заказа+недостающая деталь и отсутствие обещания досылки. Baseline/parent/hybrid_parent дают сбор данных, hybrid — запрет обещания. Ни один вариант не выбирает обе группы; встречается нерелевантный текст о размерах/задержке."
+    },
+    {
+      "id": "03",
+      "config": "hybrid",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 0,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": false,
+      "notes": "Три требуемые группы: номер+причина, QR-код оператора, пункт Север. Большинство вариантов выбирают только место приёма; hybrid не выбирает ни одну полную группу. Parent содержит весь нужный раздел, но селектор не использует его полностью."
+    },
+    {
+      "id": "05",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Первое предложение всех вариантов правильно отрицает обещание ремонта за 48 часов и объясняет идентификатор. Hybrid выбирает много лишних предложений."
+    },
+    {
+      "id": "01",
+      "config": "parent",
+      "kind": "answerable",
+      "faithfulness_to_synthetic_source": 1.0,
+      "required_fact_group_coverage": 1,
+      "claim_relevance_precision": 0.5,
+      "complete_answer": true,
+      "notes": "Диапазон 2–5 рабочих дней дан верно; второе предложение об адресе/приватности не отвечает на вопрос."
+    }
+  ]
+}
