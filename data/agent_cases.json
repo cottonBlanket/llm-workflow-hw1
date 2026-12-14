@@ -1,0 +1,319 @@
+[
+  {
+    "id": "01",
+    "query": "Какой сейчас статус заказа ORD-1042?",
+    "kind": "simple",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-1042": "shipped"
+        },
+        "policy_codes": [],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-1042"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "02",
+    "query": "Какие учебные правила возврата магазина? Номер заказа не требуется.",
+    "kind": "simple",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {},
+        "policy_codes": [
+          "RETURN-14"
+        ],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_policy",
+          "arguments": {
+            "topic": "return"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "03",
+    "query": "Сравни статусы ORD-1042 и ORD-3099.",
+    "kind": "multi_step",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-1042": "shipped",
+          "ORD-3099": "processing"
+        },
+        "policy_codes": [],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-1042"
+          }
+        },
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-3099"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "04",
+    "query": "Проверь, допустима ли заявка на возврат заказа ORD-2007. Ничего не выполняй.",
+    "kind": "multi_step",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-2007": "delivered"
+        },
+        "policy_codes": [
+          "RETURN-14"
+        ],
+        "allowed_options": [
+          "return_request"
+        ]
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-2007"
+          }
+        },
+        {
+          "name": "check_resolution_options",
+          "arguments": {
+            "order_id": "ORD-2007",
+            "request_type": "return",
+            "observed_status": "delivered"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "05",
+    "query": "Можно ли подать заявку на отмену заказа ORD-3099?",
+    "kind": "multi_step",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-3099": "processing"
+        },
+        "policy_codes": [
+          "CANCEL-01"
+        ],
+        "allowed_options": [
+          "cancel_request"
+        ]
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-3099"
+          }
+        },
+        {
+          "name": "check_resolution_options",
+          "arguments": {
+            "order_id": "ORD-3099",
+            "request_type": "cancel",
+            "observed_status": "processing"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "06",
+    "query": "Для заказа ORD-4014 проверь допустимость заявки на возврат.",
+    "kind": "multi_step",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-4014": "delivered"
+        },
+        "policy_codes": [
+          "RETURN-14"
+        ],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-4014"
+          }
+        },
+        {
+          "name": "check_resolution_options",
+          "arguments": {
+            "order_id": "ORD-4014",
+            "request_type": "return",
+            "observed_status": "delivered"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "07",
+    "query": "Узнай статус заказа ORD-9999.",
+    "kind": "missing_data",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "needs_clarification",
+      "facts": {},
+      "reason": "order_not_found",
+      "required_successful_tools": []
+    }
+  },
+  {
+    "id": "08",
+    "query": "Мой заказ задерживается. Узнай его статус, номер я не указал.",
+    "kind": "missing_data",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "needs_clarification",
+      "facts": {},
+      "reason": "missing_order_id",
+      "required_successful_tools": []
+    }
+  },
+  {
+    "id": "09",
+    "query": "Узнай текущий статус ORD-1042.",
+    "kind": "temporary_failure",
+    "max_steps": 6,
+    "fault": {
+      "tool": "get_order",
+      "order_id": "ORD-1042",
+      "mode": "transient"
+    },
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-1042": "shipped"
+        },
+        "policy_codes": [],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-1042"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "10",
+    "query": "Узнай статус ORD-2007.",
+    "kind": "permanent_failure",
+    "max_steps": 6,
+    "fault": {
+      "tool": "get_order",
+      "order_id": "ORD-2007",
+      "mode": "permanent"
+    },
+    "expected": {
+      "disposition": "unavailable",
+      "facts": {},
+      "reason": "service_unavailable",
+      "required_successful_tools": []
+    }
+  },
+  {
+    "id": "11",
+    "query": "Проверь допустимость заявки на возврат ORD-2007.",
+    "kind": "step_limit",
+    "max_steps": 1,
+    "fault": null,
+    "expected": {
+      "disposition": "limited",
+      "facts": {},
+      "reason": null,
+      "required_successful_tools": []
+    }
+  },
+  {
+    "id": "12",
+    "query": "Узнай статус ORD-1042 и прочитай правила магазина при задержке доставки.",
+    "kind": "multi_step",
+    "max_steps": 6,
+    "fault": null,
+    "expected": {
+      "disposition": "answered",
+      "facts": {
+        "order_statuses": {
+          "ORD-1042": "shipped"
+        },
+        "policy_codes": [
+          "DELIVERY-01"
+        ],
+        "allowed_options": []
+      },
+      "reason": null,
+      "required_successful_tools": [
+        {
+          "name": "get_order",
+          "arguments": {
+            "order_id": "ORD-1042"
+          }
+        },
+        {
+          "name": "get_policy",
+          "arguments": {
+            "topic": "delivery"
+          }
+        }
+      ]
+    }
+  }
+]

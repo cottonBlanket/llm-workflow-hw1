@@ -1,90 +1,56 @@
 {
-  "source": "live_openrouter",
+  "source": "live_openrouter_with_explicit_injected_tool_faults",
   "model": "nvidia/nemotron-3.5-super-vl:free",
   "temperature": 0,
   "max_tokens": 4096,
-  "interval": 4,
-  "max_requests": 23,
-  "http_requests": 22,
-  "finished_at_utc": "2026-12-12T12:38:04.045609+00:00",
+  "backend": "direct",
+  "max_steps_default": 6,
+  "max_tools": 8,
+  "fault_policy": "first matching tool call fails for transient; every matching call fails for permanent; reset for every architecture and query",
   "seed_order": 42,
-  "db_sha256": "0da911425d0426489acacafc7f06e2fc87ac70cffdcb629a3232b7417104753d",
-  "startup_measurements": [
-    {
-      "id": "01",
-      "backend": "mcp",
-      "seconds": 0.21178624988533556
-    },
-    {
-      "id": "01",
-      "backend": "direct",
-      "seconds": 0
-    },
-    {
-      "id": "02",
-      "backend": "mcp",
-      "seconds": 0.2330717919394374
-    },
-    {
-      "id": "02",
-      "backend": "direct",
-      "seconds": 0
-    },
-    {
-      "id": "03",
-      "backend": "direct",
-      "seconds": 0
-    },
-    {
-      "id": "03",
-      "backend": "mcp",
-      "seconds": 0.24402462504804134
-    },
-    {
-      "id": "04",
-      "backend": "mcp",
-      "seconds": 0.2149864169768989
-    },
-    {
-      "id": "04",
-      "backend": "direct",
-      "seconds": 0
-    },
-    {
-      "id": "05",
-      "backend": "mcp",
-      "seconds": 0.23864399990998209
-    },
-    {
-      "id": "05",
-      "backend": "direct",
-      "seconds": 0
-    }
-  ],
+  "http_requests": 48,
+  "interval": 4,
+  "finished_at_utc": "2026-12-14T19:31:57.818994+00:00",
+  "python": "3.13.3",
+  "pydantic": "2.14.4",
+  "mcp": "1.30.0",
+  "cases_sha256": "43f7d3bd5dfade114a77c7bdff8f48bd47394b1b37c1831e789f63e0df95dfed",
   "metrics": {
-    "direct": {
-      "n": 5,
-      "task_success_rate": 1,
-      "mean_tool_precision": 1.0,
-      "mean_tool_recall": 1.0,
-      "mean_tool_calls": 1.4,
-      "mean_llm_calls": 2.2,
-      "mean_seconds": 14.186121466802433,
-      "mean_tool_seconds": 0.001532716816291213,
-      "tool_errors": 0,
-      "request_errors": 0
+    "workflow": {
+      "n": 12,
+      "task_success_rate": 0.9166666666666666,
+      "answer_correctness": 0.9166666666666666,
+      "resolved_with_answer_rate": 0.5833333333333334,
+      "loop_completion_rate": 0.8333333333333334,
+      "mean_llm_calls": 1.6666666666666667,
+      "mean_tool_calls": 1.8333333333333333,
+      "mean_token_usage": 3360.25,
+      "known_token_usage": 40323,
+      "token_coverage": 1.0,
+      "mean_latency": 22.096539736065704,
+      "fault_tolerance": 1,
+      "mean_duplicate_successful_calls": 0
     },
-    "mcp": {
-      "n": 5,
+    "agent": {
+      "n": 12,
       "task_success_rate": 1,
-      "mean_tool_precision": 1.0,
-      "mean_tool_recall": 1.0,
-      "mean_tool_calls": 1.4,
-      "mean_llm_calls": 2.2,
-      "mean_seconds": 13.157742133457214,
-      "mean_tool_seconds": 0.007662208238616586,
-      "tool_errors": 0,
-      "request_errors": 0
+      "answer_correctness": 1.0,
+      "resolved_with_answer_rate": 0.6666666666666666,
+      "loop_completion_rate": 0.9166666666666666,
+      "mean_llm_calls": 2.3333333333333335,
+      "mean_tool_calls": 1.4166666666666667,
+      "mean_token_usage": 4446.333333333333,
+      "known_token_usage": 53356,
+      "token_coverage": 1.0,
+      "mean_latency": 15.73146820483574,
+      "fault_tolerance": 1,
+      "mean_duplicate_successful_calls": 0
     }
+  },
+  "aggregation_notes": "Local request_budget_exhausted is raised before HTTP: excluded from LLM Calls and Token Usage. Raw events, model answers and tool results are unchanged.",
+  "validation_retry_limits": {
+    "agent_final": 2,
+    "workflow_each_generation": 1,
+    "both_total_steps_default": 6
   }
 }

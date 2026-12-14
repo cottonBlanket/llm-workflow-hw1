@@ -3,7 +3,6 @@
 .venv/
 __pycache__/
 *.pyc
+*.sqlite3
 .DS_Store
 .idea/
-.ipynb_checkpoints/
-*.sqlite3
